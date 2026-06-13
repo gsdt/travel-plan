@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #020617;
+  --color-card: #0f172a;
+  --color-card-2: #1e293b;
+  --color-border: #1e293b;
+  --color-gold: #f59e0b;
+  --color-gold-light: #fcd34d;
+  --color-gold-dark: #b45309;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+:root {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #020617;
+  color: #e2e8f0;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+
+/* Map container */
+.leaflet-container {
+  background: #0f172a !important;
+  font-family: var(--font-body) !important;
+}
+
+.leaflet-tile {
+  filter: brightness(0.75) saturate(0.7) hue-rotate(10deg);
+}
+
+/* Custom map markers */
+.travel-marker {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+  font-family: var(--font-body);
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.travel-marker:hover {
+  transform: scale(1.15);
+}
+
+.travel-marker.upcoming {
+  background: #f59e0b;
+  border: 2.5px solid #fcd34d;
+  color: #020617;
+  box-shadow: 0 0 0 4px rgba(245,158,11,0.25), 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.travel-marker.current {
+  background: #10b981;
+  border: 2.5px solid #34d399;
+  color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(16,185,129,0.3), 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.travel-marker.current::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid #34d399;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+.travel-marker.completed {
+  background: #334155;
+  border: 2.5px solid #475569;
+  color: #94a3b8;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* Leaflet popup overrides */
+.leaflet-popup-content-wrapper {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6) !important;
+  color: #e2e8f0 !important;
+}
+
+.leaflet-popup-tip {
+  background: #1e293b !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  font-family: var(--font-body) !important;
+}
+
+.leaflet-popup-close-button {
+  color: #94a3b8 !important;
+  font-size: 18px !important;
+  top: 8px !important;
+  right: 12px !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #f59e0b !important;
+}
+
+.leaflet-control-zoom a {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: #334155 !important;
+  color: #f59e0b !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(2,6,23,0.8) !important;
+  color: #475569 !important;
+}
+
+.leaflet-control-attribution a {
+  color: #64748b !important;
+}
+
+/* Route line animation */
+.route-path {
+  stroke-dasharray: 8, 6;
+  stroke-dashoffset: 0;
+  animation: dash-animate 25s linear infinite;
+}
+
+@keyframes dash-animate {
+  to { stroke-dashoffset: -280; }
+}
+
+/* Glass card effect */
+.glass-card {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 41, 59, 0.8);
+}
+
+/* Gradient text */
+.gradient-gold {
+  background: linear-gradient(135deg, #f59e0b 0%, #fcd34d 50%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Smooth tab transitions */
+.tab-content-enter {
+  animation: fadeSlideIn 0.25s ease-out;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Progress bar shine */
+.progress-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  to { left: 200%; }
+}
