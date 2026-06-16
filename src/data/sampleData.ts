@@ -1,6 +1,6 @@
 import { Trip } from '@/types/travel';
 
-export const STORAGE_VERSION = 'v6-bkk-activities';
+export const STORAGE_VERSION = 'v9-schedule-fix';
 
 export const sampleTrip: Trip = {
   id: 'trip-sg-bkk-2026',
@@ -19,16 +19,16 @@ export const sampleTrip: Trip = {
       departureDate: '2026-06-23',
       notes: 'Lion City — nơi giao thoa 4 nền văn hoá trong một đô thị siêu sạch. Đừng bỏ lỡ Hawker Centre và Gardens by the Bay về đêm. Thẻ EZ-Link mua ở sân bay để đi MRT tiện nhất.',
       activities: [
-        { id: 'a1', name: 'Gardens by the Bay về đêm', description: 'Rừng Supertree sáng lung linh, show ánh sáng lúc 19:45 và 20:45 miễn phí', time: '19:30', done: false, category: 'sightseeing' },
-        { id: 'a2', name: 'Marina Bay Sands SkyPark', description: 'Quan sát đài tầng 57, bể bơi vô cực nhìn xuống toàn thành phố', time: '10:00', done: false, category: 'sightseeing' },
-        { id: 'a3', name: 'Universal Studios Singapore', description: 'Theme park trên đảo Sentosa — Harry Potter, Transformers, Minions', done: false, category: 'adventure' },
-        { id: 'a4', name: 'Chinatown & Maxwell Food Centre', description: 'Khu phố Tàu cổ, ăn trưa tại hawker nổi tiếng nhất SG', time: '11:30', done: false, category: 'culture' },
-        { id: 'a5', name: 'Little India (Mustafa Centre)', description: 'Khu phố Ấn độ sôi động, mua sắm 24/7 tại Mustafa', done: false, category: 'culture' },
-        { id: 'a6', name: 'Arab Street & Haji Lane', description: 'Kiến trúc Malay-Ottoman, quán cà phê vintage và thời trang', done: false, category: 'sightseeing' },
-        { id: 'a7', name: 'Night Safari', description: 'Sở thú về đêm độc đáo nhất thế giới, tram tour ngắm thú hoang dã', time: '19:00', done: false, category: 'adventure' },
-        { id: 'a8', name: 'Orchard Road', description: 'Phố mua sắm nổi tiếng nhất SG — ION, Paragon, 313@Somerset', done: false, category: 'shopping' },
-        { id: 'a9', name: 'Clarke Quay & Boat Quay', description: 'Khu bar và nhà hàng bên sông Singapore, đẹp nhất lúc hoàng hôn', time: '18:00', done: false, category: 'other' },
-        { id: 'a10', name: 'Jewel Changi Airport', description: 'Thác nước trong nhà cao nhất TG, không cần vé bay vẫn vào được', done: false, category: 'sightseeing' },
+        { id: 'a1', name: 'Gardens by the Bay về đêm', description: 'Ngày 1 · Rừng Supertree sáng lung linh, show ánh sáng lúc 19:45 và 20:45 miễn phí', time: '19:30', done: false, category: 'sightseeing', coordinates: [1.2816, 103.8636] },
+        { id: 'a2', name: 'National Gallery Singapore', description: 'Ngày 2 · Hai tòa nhà thuộc địa bảo tồn thành bảo tàng nghệ thuật lớn nhất ĐNA — kiến trúc tráng lệ, bộ sưu tập hiện đại Đông Nam Á ấn tượng', time: '10:00', done: false, category: 'culture', coordinates: [1.2897, 103.8514] },
+        { id: 'a3', name: 'Tiong Bahru', description: 'Ngày 3 · Khu phố Art Deco 1930s bình dân nay thành điểm cà phê hip nhất SG — Tiong Bahru Bakery, sách độc lập, chợ ướt truyền thống', time: '10:00', done: false, category: 'culture', coordinates: [1.2860, 103.8270] },
+        { id: 'a4', name: 'Chinatown & Maxwell Food Centre', description: 'Ngày 4 · Khu phố Tàu cổ, ăn trưa tại hawker nổi tiếng nhất SG', time: '11:30', done: false, category: 'culture', coordinates: [1.2800, 103.8445] },
+        { id: 'a5', name: 'Little India (Mustafa Centre)', description: 'Ngày 4 · Khu phố Ấn độ sôi động, mua sắm 24/7 tại Mustafa', done: false, category: 'culture', coordinates: [1.3068, 103.8526] },
+        { id: 'a6', name: 'Arab Street & Haji Lane', description: 'Ngày 5 · Kiến trúc Malay-Ottoman, quán cà phê vintage và thời trang', done: false, category: 'sightseeing', coordinates: [1.3010, 103.8590] },
+        { id: 'a7', name: 'Henderson Waves & Southern Ridges', description: 'Ngày 4 · Cầu đi bộ lượn sóng cao nhất SG (36m) kết nối đường mòn xuyên rừng 4 công viên — miễn phí, hoàng hôn cực đẹp', time: '17:30', done: false, category: 'sightseeing', coordinates: [1.2758, 103.8085] },
+        { id: 'a8', name: 'Orchard Road', description: 'Ngày 5 · Phố mua sắm nổi tiếng nhất SG — ION, Paragon, 313@Somerset', done: false, category: 'shopping', coordinates: [1.3048, 103.8318] },
+        { id: 'a9', name: 'Clarke Quay & Boat Quay', description: 'Ngày 2 · Khu bar và nhà hàng bên sông Singapore, đẹp nhất lúc hoàng hôn', time: '18:00', done: false, category: 'other', coordinates: [1.2903, 103.8463] },
+        { id: 'a10', name: 'Joo Chiat & Katong', description: 'Ngày 6 · Khu phố Peranakan đẹp nhất SG — shophouse pastel rực rỡ, 328 Katong Laksa, kueh truyền thống, đi bộ East Coast', time: '10:30', done: false, category: 'culture', coordinates: [1.3063, 103.9022] },
       ],
       foods: [
         { id: 'f1', name: 'Hainanese Chicken Rice', description: 'Cơm gà Hải Nam — quốc hồn ẩm thực Singapore', restaurant: 'Tian Tian Chicken Rice - Maxwell Food Centre', tried: false },
@@ -53,28 +53,28 @@ export const sampleTrip: Trip = {
       notes: 'Krung Thep — Thành phố Thiên thần. Dùng eSIM Goflex để tiết kiệm chi phí data. Di chuyển bằng Grab hoặc Bolt — rẻ và tiện nhất. BTS Skytrain & MRT Metro phủ hầu hết khu vực trung tâm. Tránh tuk-tuk gần Grand Palace vì hay chặt chém khách du lịch. Mặc áo kín tay khi vào chùa.',
       activities: [
         // Ngày 1 (23/6) — Bangkok hiện đại & sôi động
-        { id: 'a11', name: 'Siam Square', description: 'Ngày 1 · Trung tâm thời trang & văn hoá trẻ BKK, đầy cửa hàng local brand và street food', time: '11:00', done: false, category: 'shopping' },
-        { id: 'a12', name: 'Siam Paragon', description: 'Ngày 1 · Mall cao cấp biểu tượng Bangkok — Aquarium, Food Hall tầng B, luxury brands', time: '13:00', done: false, category: 'shopping' },
-        { id: 'a13', name: 'CentralWorld', description: 'Ngày 1 · Một trong những mall lớn nhất Đông Nam Á, kết nối trực tiếp BTS Chit Lom', time: '15:00', done: false, category: 'shopping' },
-        { id: 'a14', name: 'Chinatown Yaowarat về đêm', description: 'Ngày 1 · Phố người Hoa sầm uất nhất BKK, đèn neon vàng rực, hải sản tươi và dim sum đường phố', time: '19:00', done: false, category: 'culture' },
+        { id: 'a11', name: 'Siam Square', description: 'Ngày 1 · Trung tâm thời trang & văn hoá trẻ BKK, đầy cửa hàng local brand và street food', time: '11:00', done: false, category: 'shopping', coordinates: [13.7463, 100.5347] },
+        { id: 'a12', name: 'Siam Paragon', description: 'Ngày 1 · Mall cao cấp biểu tượng Bangkok — Aquarium, Food Hall tầng B, luxury brands', time: '13:00', done: false, category: 'shopping', coordinates: [13.7463, 100.5341] },
+        { id: 'a13', name: 'CentralWorld', description: 'Ngày 1 · Một trong những mall lớn nhất Đông Nam Á, kết nối trực tiếp BTS Chit Lom', time: '15:00', done: false, category: 'shopping', coordinates: [13.7468, 100.5392] },
+        { id: 'a14', name: 'Chinatown Yaowarat về đêm', description: 'Ngày 1 · Phố người Hoa sầm uất nhất BKK, đèn neon vàng rực, hải sản tươi và dim sum đường phố', time: '19:00', done: false, category: 'culture', coordinates: [13.7398, 100.5136] },
         // Ngày 2 (24/6) — Khám phá văn hoá - lịch sử
-        { id: 'a15', name: 'Grand Palace & Wat Phra Kaew', description: 'Ngày 2 · Đại Hoàng Cung + Chùa Phật Ngọc — di sản thiêng liêng nhất Thái Lan, mặc áo kín tay', time: '08:00', done: false, category: 'culture' },
-        { id: 'a16', name: 'Wat Pho (Phật nằm)', description: 'Ngày 2 · Tượng Phật nằm vàng khổng lồ dài 46m, cũng là cái nôi của Thai Massage truyền thống', time: '10:30', done: false, category: 'culture' },
-        { id: 'a17', name: 'Wat Arun — Temple of Dawn', description: 'Ngày 2 · Chùa Bình Minh bên sông Chao Phraya, gốm sứ rực rỡ, đẹp nhất lúc hoàng hôn và ban đêm', time: '16:00', done: false, category: 'sightseeing' },
-        { id: 'a18', name: 'ICONSIAM Shopping Mall', description: 'Ngày 2 · Mall khổng lồ ven sông — tầng B có khu chợ nổi indoor độc đáo, ăn tối và dạo bờ sông', time: '18:30', done: false, category: 'shopping' },
+        { id: 'a15', name: 'Grand Palace & Wat Phra Kaew', description: 'Ngày 2 · Đại Hoàng Cung + Chùa Phật Ngọc — di sản thiêng liêng nhất Thái Lan, mặc áo kín tay', time: '08:00', done: false, category: 'culture', coordinates: [13.7500, 100.4914] },
+        { id: 'a16', name: 'Wat Pho (Phật nằm)', description: 'Ngày 2 · Tượng Phật nằm vàng khổng lồ dài 46m, cũng là cái nôi của Thai Massage truyền thống', time: '10:30', done: false, category: 'culture', coordinates: [13.7466, 100.4927] },
+        { id: 'a17', name: 'Wat Arun — Temple of Dawn', description: 'Ngày 2 · Chùa Bình Minh bên sông Chao Phraya, gốm sứ rực rỡ, đẹp nhất lúc hoàng hôn và ban đêm', time: '16:00', done: false, category: 'sightseeing', coordinates: [13.7436, 100.4886] },
+        { id: 'a18', name: 'ICONSIAM Shopping Mall', description: 'Ngày 2 · Mall khổng lồ ven sông — tầng B có khu chợ nổi indoor độc đáo, ăn tối và dạo bờ sông', time: '18:30', done: false, category: 'shopping', coordinates: [13.7231, 100.5100] },
         // Ngày 3 (25/6) — Bangkok sáng tạo & ven sông
-        { id: 'a19', name: 'Song Wat Road', description: 'Ngày 3 · Khu phố cổ sáng tạo ven sông — street art, café vintage, warehouse được cải tạo thành gallery', time: '10:00', done: false, category: 'culture' },
-        { id: 'a20', name: 'Mahanakhon Skywalk', description: 'Ngày 3 · Sàn kính trong suốt trên nóc toà nhà cao nhất BKK (314m) — view 360° toàn thành phố', time: '15:00', done: false, category: 'sightseeing' },
-        { id: 'a21', name: 'Khám phá ven sông Chao Phraya', description: 'Ngày 3 · Đi bộ dọc bờ sông, ghé các pier và cộng đồng ven sông đặc trưng Bangkok', time: '17:00', done: false, category: 'sightseeing' },
-        { id: 'a22', name: 'Du thuyền sông Chao Phraya buổi tối', description: 'Ngày 3 · Dinner cruise hoặc thuyền điện ngắm cảnh đêm — Wat Arun và cầu Rama VIII lung linh', time: '19:30', done: false, category: 'adventure' },
+        { id: 'a19', name: 'Song Wat Road', description: 'Ngày 3 · Khu phố cổ sáng tạo ven sông — street art, café vintage, warehouse được cải tạo thành gallery', time: '10:00', done: false, category: 'culture', coordinates: [13.7367, 100.5108] },
+        { id: 'a20', name: 'Mahanakhon Skywalk', description: 'Ngày 3 · Sàn kính trong suốt trên nóc toà nhà cao nhất BKK (314m) — view 360° toàn thành phố', time: '15:00', done: false, category: 'sightseeing', coordinates: [13.7220, 100.5289] },
+        { id: 'a21', name: 'Khám phá ven sông Chao Phraya', description: 'Ngày 3 · Đi bộ dọc bờ sông, ghé các pier và cộng đồng ven sông đặc trưng Bangkok', time: '17:00', done: false, category: 'sightseeing', coordinates: [13.7284, 100.5038] },
+        { id: 'a22', name: 'Du thuyền sông Chao Phraya buổi tối', description: 'Ngày 3 · Dinner cruise hoặc thuyền điện ngắm cảnh đêm — Wat Arun và cầu Rama VIII lung linh', time: '19:30', done: false, category: 'adventure', coordinates: [13.7336, 100.4997] },
         // Ngày 4 (26/6) — Cổ đô Ayutthaya (day trip)
-        { id: 'a23', name: 'Wat Mahathat Ayutthaya', description: 'Ngày 4 · Đầu Phật nổi tiếng trong rễ cây bồ đề — biểu tượng của cố đô Ayutthaya (80km từ BKK)', time: '09:00', done: false, category: 'culture' },
-        { id: 'a24', name: 'Wat Chaiwatthanaram', description: 'Ngày 4 · Chùa kiểu Khmer hùng vĩ bên sông Chao Phraya, ánh nắng chiều rất đẹp để chụp ảnh', time: '11:00', done: false, category: 'culture' },
-        { id: 'a25', name: 'Wat Phra Si Sanpetch', description: 'Ngày 4 · Ba tháp chedi trắng biểu tượng trong hoàng cung cổ, linh thiêng và uy nghiêm', time: '12:30', done: false, category: 'culture' },
+        { id: 'a23', name: 'Wat Mahathat Ayutthaya', description: 'Ngày 4 · Đầu Phật nổi tiếng trong rễ cây bồ đề — biểu tượng của cố đô Ayutthaya (80km từ BKK)', time: '09:00', done: false, category: 'culture', coordinates: [14.3557, 100.5636] },
+        { id: 'a24', name: 'Wat Chaiwatthanaram', description: 'Ngày 4 · Chùa kiểu Khmer hùng vĩ bên sông Chao Phraya, ánh nắng chiều rất đẹp để chụp ảnh', time: '11:00', done: false, category: 'culture', coordinates: [14.3397, 100.5493] },
+        { id: 'a25', name: 'Wat Phra Si Sanpetch', description: 'Ngày 4 · Ba tháp chedi trắng biểu tượng trong hoàng cung cổ, linh thiêng và uy nghiêm', time: '12:30', done: false, category: 'culture', coordinates: [14.3561, 100.5617] },
         // Ngày 5 (27/6) — Mua sắm & kết thúc
-        { id: 'a26', name: 'MBK Center', description: 'Ngày 5 · Mall 8 tầng nổi tiếng — điện thoại, phụ kiện, đồ giả, quần áo giá rẻ, ăn uống đa dạng', time: '10:00', done: false, category: 'shopping' },
-        { id: 'a27', name: 'Platinum Fashion Mall', description: 'Ngày 5 · Thiên đường mua sỉ quần áo và phụ kiện thời trang gần BTS Chit Lom', time: '13:00', done: false, category: 'shopping' },
-        { id: 'a28', name: 'Di chuyển ra sân bay Suvarnabhumi', description: 'Ngày 5 · Check out FuramaXclusive Asoke lúc 11:00, cất hành lý, mua sắm lần cuối rồi ra sân bay BKK', time: '20:00', done: false, category: 'other' },
+        { id: 'a26', name: 'MBK Center', description: 'Ngày 5 · Mall 8 tầng nổi tiếng — điện thoại, phụ kiện, đồ giả, quần áo giá rẻ, ăn uống đa dạng', time: '10:00', done: false, category: 'shopping', coordinates: [13.7451, 100.5297] },
+        { id: 'a27', name: 'Platinum Fashion Mall', description: 'Ngày 5 · Thiên đường mua sỉ quần áo và phụ kiện thời trang gần BTS Chit Lom', time: '13:00', done: false, category: 'shopping', coordinates: [13.7510, 100.5398] },
+        { id: 'a28', name: 'Ra sân bay Suvarnabhumi', description: 'Ngày 6 · Check out khách sạn, ra sân bay Suvarnabhumi để bay về Hồ Chí Minh', time: '08:30', done: false, category: 'other', coordinates: [13.6900, 100.7501] },
       ],
       foods: [
         { id: 'f10', name: 'Pad Thai tại Thip Samai', description: 'Pad Thai nguyên bản từ 1966, hàng dài nhưng xứng đáng — bọc trứng mỏng', restaurant: 'Thip Samai - Maha Chai Rd', tried: false },
@@ -115,19 +115,6 @@ export const sampleTrip: Trip = {
       arrivalTime: '2026-06-23T09:40:00',
       status: 'upcoming',
       confirmationCode: 'ACQJYD',
-    },
-    {
-      id: 'fl3',
-      airline: 'Scoot',
-      flightNumber: 'TR625',
-      fromCity: 'Bangkok',
-      toCity: 'Singapore',
-      fromCode: 'BKK',
-      toCode: 'SIN',
-      departureTime: '2026-06-28T10:55:00',
-      arrivalTime: '2026-06-28T14:15:00',
-      status: 'upcoming',
-      confirmationCode: 'VBTZQJ',
     },
     {
       id: 'fl4',

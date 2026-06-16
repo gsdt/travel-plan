@@ -100,6 +100,7 @@ export function getDayEvents(trip: Trip, date: string): DayEvent[] {
   const events: DayEvent[] = [];
   const targetDate = parseISO(date);
 
+  // Flights: show departure event, and always show arrival event separately
   trip.flights.forEach(flight => {
     if (isSameDay(parseISO(flight.departureTime), targetDate)) {
       events.push({
@@ -111,8 +112,7 @@ export function getDayEvents(trip: Trip, date: string): DayEvent[] {
         statusColor: flight.status === 'completed' ? 'emerald' : flight.status === 'delayed' ? 'amber' : 'sky',
       });
     }
-    if (isSameDay(parseISO(flight.arrivalTime), targetDate) &&
-        !isSameDay(parseISO(flight.departureTime), targetDate)) {
+    if (isSameDay(parseISO(flight.arrivalTime), targetDate)) {
       events.push({
         time: formatTime(flight.arrivalTime),
         title: `🛬 Đến ${flight.toCity}`,
@@ -124,48 +124,51 @@ export function getDayEvents(trip: Trip, date: string): DayEvent[] {
     }
   });
 
+  // Accommodations: use actual check-in/check-out times from data
   trip.accommodations.forEach(acc => {
     if (isSameDay(parseISO(acc.checkIn), targetDate)) {
       events.push({
-        time: '15:00',
+        time: formatTime(acc.checkIn),
         title: `🏨 Check-in: ${acc.name}`,
         description: acc.address,
         type: 'accommodation',
         statusColor: 'amber',
       });
     }
-    if (isSameDay(parseISO(acc.checkOut), targetDate)) {
-      events.push({
-        time: '11:00',
-        title: `🏨 Check-out: ${acc.name}`,
-        description: acc.city,
-        type: 'accommodation',
-        statusColor: 'slate',
-      });
-    }
   });
 
-  const dest = trip.destinations.find(d => {
-    const arrival = parseISO(d.arrivalDate);
-    const departure = parseISO(d.departureDate);
-    return (isSameDay(targetDate, arrival) || isAfter(targetDate, arrival)) &&
-           (isSameDay(targetDate, departure) || isBefore(targetDate, departure));
-  });
+  // Activities: use "Ngày X" prefix to map each activity to its exact date
+  trip.destinations.forEach(dest => {
+    const arrivalDate = parseISO(dest.arrivalDate);
+    const departureDate = parseISO(dest.departureDate);
 
-  if (dest) {
     dest.activities
       .filter(a => a.time)
       .forEach(activity => {
+        const m = activity.description?.match(/^Ngày (\d+)/);
+        if (m) {
+          // Activity has explicit day label — compute exact date
+          const dayNum = parseInt(m[1]);
+          const actDate = new Date(arrivalDate);
+          actDate.setDate(actDate.getDate() + dayNum - 1);
+          if (!isSameDay(actDate, targetDate)) return;
+        } else {
+          // No day label — show on all days within the destination range
+          const inRange = (isSameDay(targetDate, arrivalDate) || isAfter(targetDate, arrivalDate)) &&
+                          (isSameDay(targetDate, departureDate) || isBefore(targetDate, departureDate));
+          if (!inRange) return;
+        }
+
         events.push({
           time: activity.time!,
           title: activity.name,
-          description: activity.description,
+          description: activity.description?.replace(/^Ngày \d+ · /, ''),
           type: 'activity',
           done: activity.done,
           statusColor: activity.done ? 'emerald' : 'amber',
         });
       });
-  }
+  });
 
   return events.sort((a, b) => a.time.localeCompare(b.time));
 }

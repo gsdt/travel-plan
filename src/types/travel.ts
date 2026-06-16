@@ -8,6 +8,7 @@ export interface Activity {
   time?: string;
   done: boolean;
   category: ActivityCategory;
+  coordinates?: [number, number];
 }
 
 export interface Food {
