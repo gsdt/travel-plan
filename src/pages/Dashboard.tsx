@@ -193,7 +193,6 @@ export default function Page() {
   const currentDay = getCurrentDay(trip);
   const totalDays = getTripDayCount(trip);
   const allDates = getTripDates(trip);
-  const visibleDates = allDates.filter(d => !isBefore(parseISO(d), parseISO(today)));
 
   return (
     <main style={S.root}>
@@ -221,8 +220,9 @@ export default function Page() {
 
         {/* Timeline */}
         <div>
-          {visibleDates.map(dateStr => {
+          {allDates.map(dateStr => {
             const isToday = dateStr === today;
+            const isPast = isBefore(parseISO(dateStr), parseISO(today));
             const events = buildTimeline(trip, dateStr);
             const untimed = getUntimed(trip, dateStr);
             const pins = getDayPins(trip, dateStr);
@@ -233,7 +233,12 @@ export default function Page() {
               <section
                 key={dateStr}
                 ref={isToday ? todayRef : undefined}
-                style={{ marginBottom: 52, scrollMarginTop: 24 }}
+                style={{
+                  marginBottom: 52,
+                  scrollMarginTop: 24,
+                  opacity: isPast ? 0.45 : 1,
+                  transition: 'opacity 0.2s',
+                }}
               >
 
                 {/* Day header */}
