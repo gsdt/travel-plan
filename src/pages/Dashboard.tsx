@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { format, parseISO, isBefore, isSameDay } from 'date-fns';
 import { vi } from 'date-fns/locale';
 import DayMap from '@/components/DayMap';
@@ -160,10 +160,22 @@ const kindPrefix: Record<EventKind, string> = {
 
 export default function Page() {
   const [trips, setTrips] = useState<Trip[]>([]);
+  const todayRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setTrips(loadTrips());
   }, []);
+
+  // Auto-scroll to today's section once the trip is loaded
+  useEffect(() => {
+    if (trips.length === 0) return;
+    const el = todayRef.current;
+    if (!el) return;
+    const id = requestAnimationFrame(() =>
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    );
+    return () => cancelAnimationFrame(id);
+  }, [trips]);
 
   const trip = trips[0];
   const today = format(new Date(), 'yyyy-MM-dd');
@@ -218,7 +230,11 @@ export default function Page() {
             if (events.length === 0 && untimed.length === 0) return null;
 
             return (
-              <section key={dateStr} style={{ marginBottom: 52 }}>
+              <section
+                key={dateStr}
+                ref={isToday ? todayRef : undefined}
+                style={{ marginBottom: 52, scrollMarginTop: 24 }}
+              >
 
                 {/* Day header */}
                 <div style={{
