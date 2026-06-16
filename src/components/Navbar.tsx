@@ -1,6 +1,4 @@
-'use client';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { Link, useLocation } from 'react-router-dom';
 import { MapPin, Home, Plane, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 
@@ -10,14 +8,14 @@ const navLinks = [
 ];
 
 export default function Navbar() {
-  const pathname = usePathname();
+  const pathname = useLocation().pathname;
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <nav className="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/90 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16">
-          <Link href="/" className="flex items-center gap-2.5 group">
+          <Link to="/" className="flex items-center gap-2.5 group">
             <div className="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center shadow-lg shadow-amber-500/30 group-hover:shadow-amber-500/50 transition-shadow">
               <MapPin className="w-4 h-4 text-slate-950" strokeWidth={2.5} />
             </div>
@@ -36,7 +34,7 @@ export default function Navbar() {
               return (
                 <Link
                   key={href}
-                  href={href}
+                  to={href}
                   className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                     active
                       ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
@@ -67,7 +65,7 @@ export default function Navbar() {
               return (
                 <Link
                   key={href}
-                  href={href}
+                  to={href}
                   onClick={() => setMenuOpen(false)}
                   className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
                     active ? 'text-amber-400 bg-amber-500/10' : 'text-slate-400'

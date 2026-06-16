@@ -1,6 +1,5 @@
-'use client';
 import { useState, useEffect } from 'react';
-import { CheckCircle2, Circle, Star, Utensils, Footprints, MapPin } from 'lucide-react';
+import { CheckCircle2, Circle, Star, Utensils, Footprints, MapPin, Ticket } from 'lucide-react';
 import type { Destination, Activity, Food } from '@/types/travel';
 import { toggleActivity, toggleFood, loadTrip } from '@/lib/storage';
 
@@ -10,6 +9,13 @@ const categoryConfig = {
   culture:     { label: 'Văn hoá', color: 'purple' },
   shopping:    { label: 'Mua sắm', color: 'amber' },
   other:       { label: 'Khác', color: 'slate' },
+};
+
+const mealConfig = {
+  breakfast: { label: 'Sáng', color: 'amber' },
+  lunch:     { label: 'Trưa', color: 'sky' },
+  dinner:    { label: 'Tối', color: 'purple' },
+  snack:     { label: 'Vặt', color: 'rose' },
 };
 
 interface Props {
@@ -121,9 +127,45 @@ export default function LocationNotes({ tripId, destination: initialDest }: Prop
                         {activity.time}
                       </span>
                     )}
+                    {activity.ticket && (
+                      <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-300 bg-emerald-500/15 border border-emerald-500/25 px-1.5 py-0.5 rounded-md">
+                        <Ticket className="w-3 h-3" />
+                        {activity.ticket.price}
+                      </span>
+                    )}
                   </div>
                   {activity.description && (
                     <p className="text-xs text-slate-500 mt-1 leading-relaxed">{activity.description}</p>
+                  )}
+                  {activity.ticket && (activity.ticket.note || activity.ticket.bookOnline || activity.ticket.url) && (
+                    <p className="flex items-start gap-1.5 text-[11px] text-emerald-400/80 mt-1.5 leading-relaxed">
+                      <Ticket className="w-3 h-3 mt-0.5 flex-shrink-0" />
+                      <span>
+                        {activity.ticket.bookOnline && (
+                          <span className="font-semibold text-emerald-300">Nên đặt vé online · </span>
+                        )}
+                        {activity.ticket.note}
+                      </span>
+                    </p>
+                  )}
+                  {activity.eats && activity.eats.length > 0 && (
+                    <div className="mt-2 pt-2 border-t border-slate-700/40 space-y-1">
+                      <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+                        <Utensils className="w-3 h-3" /> Ăn gần đây
+                      </p>
+                      {activity.eats.map((e, i) => {
+                        const m = mealConfig[e.meal];
+                        return (
+                          <div key={i} className="flex items-baseline gap-1.5 text-[11px] leading-relaxed">
+                            <span className={`flex-shrink-0 text-[9px] font-bold uppercase px-1 py-0.5 rounded bg-${m.color}-500/15 text-${m.color}-400`}>
+                              {m.label}
+                            </span>
+                            <span className="text-slate-300 font-medium">{e.name}</span>
+                            {e.dish && <span className="text-slate-500">· {e.dish}</span>}
+                          </div>
+                        );
+                      })}
+                    </div>
                   )}
                 </div>
               </button>

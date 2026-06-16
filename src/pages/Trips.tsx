@@ -1,7 +1,5 @@
-'use client';
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { Plus, Globe } from 'lucide-react';
+import { Globe } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import TripCard from '@/components/TripCard';
 import { loadTrips } from '@/lib/storage';

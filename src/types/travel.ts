@@ -1,6 +1,22 @@
 export type FlightStatus = 'upcoming' | 'boarding' | 'delayed' | 'completed' | 'cancelled';
 export type ActivityCategory = 'sightseeing' | 'adventure' | 'culture' | 'shopping' | 'other';
 
+export interface Ticket {
+  price: string;          // giá hiển thị, vd "500 THB", "~53 SGD"
+  bookOnline?: boolean;   // nên đặt vé online trước
+  url?: string;           // link đặt vé (tuỳ chọn)
+  note?: string;          // ghi chú ngắn, vd "Supertree & show miễn phí"
+}
+
+export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack';
+
+export interface EatSpot {
+  meal: MealType;
+  name: string;       // tên quán
+  dish?: string;      // món nên thử
+  area?: string;      // khoảng cách / khu vực gần địa điểm
+}
+
 export interface Activity {
   id: string;
   name: string;
@@ -9,6 +25,9 @@ export interface Activity {
   done: boolean;
   category: ActivityCategory;
   coordinates?: [number, number];
+  images?: string[];
+  ticket?: Ticket;
+  eats?: EatSpot[];
 }
 
 export interface Food {

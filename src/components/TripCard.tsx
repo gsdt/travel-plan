@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import { Calendar, MapPin, Plane } from 'lucide-react';
 import type { Trip } from '@/types/travel';
 import { formatDate, getTripProgress, getTripDayCount, getCurrentDestination } from '@/lib/utils';
@@ -11,7 +11,7 @@ export default function TripCard({ trip }: { trip: Trip }) {
   const isCompleted = progress >= 100;
 
   return (
-    <Link href={`/trips/${trip.id}`} className="block group">
+    <Link to={`/trips/${trip.id}`} className="block group">
       <div className={`relative rounded-2xl border p-6 transition-all duration-300 overflow-hidden
         ${isActive
           ? 'bg-slate-900 border-amber-500/30 hover:border-amber-500/60 shadow-lg shadow-amber-500/5'

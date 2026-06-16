@@ -1,13 +1,11 @@
-'use client';
 import { useEffect, useState } from 'react';
-import { useParams, useRouter, useSearchParams } from 'next/navigation';
-import Link from 'next/link';
-import dynamic from 'next/dynamic';
+import { useParams, useSearchParams, Link } from 'react-router-dom';
 import {
   ArrowLeft, Plane, Hotel, CalendarDays, Map, StickyNote,
   LayoutDashboard, ChevronLeft, ChevronRight, MapPin,
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
+import TravelMap from '@/components/TravelMap';
 import FlightCard from '@/components/FlightCard';
 import AccommodationCard from '@/components/AccommodationCard';
 import DayTimeline from '@/components/DayTimeline';
@@ -27,8 +25,6 @@ import type { Trip, Destination } from '@/types/travel';
 import { format, parseISO } from 'date-fns';
 import { vi } from 'date-fns/locale';
 
-const TravelMap = dynamic(() => import('@/components/TravelMap'), { ssr: false });
-
 type Tab = 'overview' | 'flights' | 'stays' | 'schedule' | 'map' | 'notes';
 
 const tabs: { id: Tab; label: string; icon: React.ElementType }[] = [
@@ -42,7 +38,7 @@ const tabs: { id: Tab; label: string; icon: React.ElementType }[] = [
 
 export default function TripDetailPage() {
   const params = useParams();
-  const searchParams = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [trip, setTrip] = useState<Trip | null>(null);
   const [activeTab, setActiveTab] = useState<Tab>((searchParams.get('tab') as Tab) ?? 'overview');
   const [selectedDestIndex, setSelectedDestIndex] = useState(0);
@@ -91,7 +87,7 @@ export default function TripDetailPage() {
 
   const handleTabChange = (tab: Tab) => {
     setActiveTab(tab);
-    window.history.replaceState(null, '', `?tab=${tab}`);
+    setSearchParams({ tab }, { replace: true });
   };
 
   return (
@@ -103,7 +99,7 @@ export default function TripDetailPage() {
         <div className="sticky top-16 z-40 bg-slate-950/95 backdrop-blur-md border-b border-slate-800">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="flex items-center gap-3 py-3">
-              <Link href="/trips" className="text-slate-500 hover:text-slate-300 transition-colors p-1">
+              <Link to="/trips" className="text-slate-500 hover:text-slate-300 transition-colors p-1">
                 <ArrowLeft className="w-4 h-4" />
               </Link>
               <div className="flex-1 min-w-0">
@@ -127,7 +123,7 @@ export default function TripDetailPage() {
                 </div>
               </div>
               <Link
-                href={`/trips/${trip.id}/map`}
+                to={`/trips/${trip.id}/map`}
                 className="flex-shrink-0 text-xs text-amber-400 hover:text-amber-300 flex items-center gap-1 transition-colors border border-amber-500/30 px-3 py-1.5 rounded-lg"
               >
                 <Map className="w-3.5 h-3.5" />
@@ -354,7 +350,7 @@ export default function TripDetailPage() {
                   Bản đồ hành trình
                 </h2>
                 <Link
-                  href={`/trips/${trip.id}/map`}
+                  to={`/trips/${trip.id}/map`}
                   className="text-xs text-amber-400 hover:text-amber-300 flex items-center gap-1 transition-colors"
                 >
                   Toàn màn hình <ChevronRight className="w-3.5 h-3.5" />

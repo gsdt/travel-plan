@@ -1,4 +1,3 @@
-'use client';
 
 import 'leaflet/dist/leaflet.css';
 import { useEffect } from 'react';
@@ -47,13 +46,13 @@ export default function DayMap({ pins }: Props) {
         center={pins[0].coords}
         zoom={13}
         style={{ height: '100%', width: '100%' }}
-        zoomControl={false}
+        zoomControl
         attributionControl={false}
-        scrollWheelZoom={false}
-        dragging={false}
-        doubleClickZoom={false}
-        touchZoom={false}
-        keyboard={false}
+        scrollWheelZoom
+        dragging
+        doubleClickZoom
+        touchZoom
+        keyboard
       >
         <TileLayer url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png" />
         {pins.map((pin) => (

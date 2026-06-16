@@ -1,0 +1,2 @@
+{"timestamp":"02:13:16.404","source":"Server","level":"ERROR","message":"Error: ENOENT: no such file or directory, scandir '/Users/gsdt/Projects/travel-plan/src/app'"}
+{"timestamp":"02:13:16.408","source":"Server","level":"ERROR","message":"Error: ENOENT: no such file or directory, scandir '/Users/gsdt/Projects/travel-plan/src/app'"}

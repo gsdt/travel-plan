@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WanderLog — Travel Itinerary Tracker
+
+A single-page React app (Vite + React Router) for tracking trips: flights, accommodations, day-by-day schedules, notes, and maps. Data is stored in the browser (localStorage), seeded from sample data.
+
+## Tech stack
+
+- **Vite** + **React 19** (SPA, no SSR)
+- **React Router** for client-side routing
+- **Tailwind CSS v4** (via `@tailwindcss/vite`)
+- **Leaflet** / **react-leaflet** and **@react-google-maps/api** for maps
+- Deploys as static files to **Firebase Hosting**
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # dev server at http://localhost:3001
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command           | Description                             |
+| ----------------- | --------------------------------------- |
+| `npm run dev`     | Start the Vite dev server (port 3001)   |
+| `npm run build`   | Production build into `dist/`           |
+| `npm run preview` | Preview the production build locally    |
+| `npm run deploy`  | Build, then deploy to Firebase Hosting  |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment
 
-## Learn More
+Set the Google Maps key in `.env.local` (Vite exposes `VITE_`-prefixed vars to the client):
 
-To learn more about Next.js, take a look at the following resources:
+```
+VITE_GOOGLE_MAPS_KEY=your-key-here
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Routes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `/` — dashboard (today's timeline)
+- `/trips` — all trips
+- `/trips/:id` — trip detail (overview / flights / stays / schedule / map / notes)
+- `/trips/:id/map` — full-screen map
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The build output (`dist/`) is served as static files. `firebase.json` configures the
+`travel-in-june-sgth` Hosting site with an SPA rewrite (`** → /index.html`).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+firebase deploy --only hosting:travel-in-june-sgth
+```

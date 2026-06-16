@@ -1,4 +1,3 @@
-'use client';
 import { useCallback, useRef, useState } from 'react';
 import {
   GoogleMap,
@@ -10,7 +9,7 @@ import {
 import type { Destination, Activity } from '@/types/travel';
 import { formatDate } from '@/lib/utils';
 
-const API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY ?? '';
+const API_KEY = import.meta.env.VITE_GOOGLE_MAPS_KEY ?? '';
 
 const DAY_COLORS = ['#94a3b8', '#60a5fa', '#fbbf24', '#34d399', '#f472b6', '#a78bfa', '#fb923c'];
 

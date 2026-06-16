@@ -1,14 +1,10 @@
-'use client';
 import { useEffect, useState } from 'react';
-import { useParams } from 'next/navigation';
-import Link from 'next/link';
-import dynamic from 'next/dynamic';
+import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, MapPin } from 'lucide-react';
+import TravelMap from '@/components/TravelMap';
 import { loadTrip } from '@/lib/storage';
 import { getCurrentDestination } from '@/lib/utils';
 import type { Trip } from '@/types/travel';
-
-const TravelMap = dynamic(() => import('@/components/TravelMap'), { ssr: false });
 
 export default function TripMapPage() {
   const params = useParams();
@@ -35,7 +31,7 @@ export default function TripMapPage() {
       <div className="absolute top-0 left-0 right-0 z-[1000] bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
         <div className="flex items-center gap-3 px-4 py-3">
           <Link
-            href={`/trips/${trip.id}?tab=map`}
+            to={`/trips/${trip.id}?tab=map`}
             className="flex items-center gap-1.5 text-slate-400 hover:text-slate-200 transition-colors text-sm"
           >
             <ArrowLeft className="w-4 h-4" />

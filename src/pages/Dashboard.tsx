@@ -1,15 +1,12 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { format, parseISO, isBefore, isSameDay } from 'date-fns';
 import { vi } from 'date-fns/locale';
-import dynamic from 'next/dynamic';
+import DayMap from '@/components/DayMap';
+import ImageCarousel from '@/components/ImageCarousel';
 import { loadTrips } from '@/lib/storage';
 import { getTripDates, getTripDayCount, getCurrentDay, formatTime } from '@/lib/utils';
-import type { Trip } from '@/types/travel';
+import type { Trip, Ticket, EatSpot, MealType } from '@/types/travel';
 import type { MapPin } from '@/components/DayMap';
-
-const DayMap = dynamic(() => import('@/components/DayMap'), { ssr: false });
 
 type EventKind = 'flight-dep' | 'flight-arr' | 'hotel-in' | 'hotel-out' | 'activity';
 
@@ -18,7 +15,17 @@ interface TimelineEvent {
   kind: EventKind;
   primary: string;
   secondary?: string;
+  images?: string[];
+  ticket?: Ticket;
+  eats?: EatSpot[];
 }
+
+const mealLabel: Record<MealType, string> = {
+  breakfast: 'Sáng', lunch: 'Trưa', dinner: 'Tối', snack: 'Vặt',
+};
+const mealColor: Record<MealType, string> = {
+  breakfast: '#b45309', lunch: '#0369a1', dinner: '#6d28d9', snack: '#be123c',
+};
 
 function buildTimeline(trip: Trip, dateStr: string): TimelineEvent[] {
   const target = parseISO(dateStr);
@@ -78,6 +85,9 @@ function buildTimeline(trip: Trip, dateStr: string): TimelineEvent[] {
           kind: 'activity',
           primary: activity.name,
           secondary: activity.description?.replace(/^Ngày \d+ · /, ''),
+          images: activity.images,
+          ticket: activity.ticket,
+          eats: activity.eats,
         });
       });
   });
@@ -275,6 +285,41 @@ export default function Page() {
                                 {evt.secondary}
                               </div>
                             )}
+                            {evt.ticket && (
+                              <div style={S.ticket}>
+                                <span style={S.ticketPrice}>🎫 {evt.ticket.price}</span>
+                                {evt.ticket.bookOnline && (
+                                  <span style={S.ticketHint}>nên đặt online</span>
+                                )}
+                                {evt.ticket.note && (
+                                  <span style={S.ticketNote}>{evt.ticket.note}</span>
+                                )}
+                                {evt.ticket.url && (
+                                  <a
+                                    href={evt.ticket.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    style={S.ticketLink}
+                                  >
+                                    Đặt vé ↗
+                                  </a>
+                                )}
+                              </div>
+                            )}
+                            {evt.eats && evt.eats.length > 0 && (
+                              <div style={S.eats}>
+                                {evt.eats.map((e, i) => (
+                                  <div key={i} style={S.eatRow}>
+                                    <span style={{ ...S.eatMeal, color: mealColor[e.meal] }}>{mealLabel[e.meal]}</span>
+                                    <span style={S.eatName}>{e.name}</span>
+                                    {e.dish && <span style={S.eatDish}>· {e.dish}</span>}
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                            {evt.images && evt.images.length > 0 && (
+                              <ImageCarousel images={evt.images} alt={evt.primary} />
+                            )}
                           </div>
                         </div>
                       );
@@ -375,5 +420,71 @@ const S: Record<string, React.CSSProperties> = {
     paddingTop: 2,
     textAlign: 'right' as const,
     letterSpacing: '0.02em',
+  },
+  ticket: {
+    display: 'flex',
+    flexWrap: 'wrap' as const,
+    alignItems: 'center',
+    gap: 8,
+    marginTop: 7,
+  },
+  ticketPrice: {
+    fontFamily: 'var(--font-mono)',
+    fontSize: 11,
+    fontWeight: 600,
+    color: '#047857',
+    background: '#ecfdf5',
+    border: '1px solid #a7f3d0',
+    borderRadius: 6,
+    padding: '2px 7px',
+    letterSpacing: '0.01em',
+  },
+  ticketHint: {
+    fontSize: 10,
+    fontWeight: 700,
+    letterSpacing: '0.08em',
+    textTransform: 'uppercase' as const,
+    color: '#059669',
+  },
+  ticketNote: {
+    fontSize: 12,
+    color: '#999',
+    flexBasis: '100%',
+  },
+  ticketLink: {
+    fontSize: 12,
+    fontWeight: 600,
+    color: '#047857',
+    textDecoration: 'none',
+    borderBottom: '1px dotted #047857',
+  },
+  eats: {
+    marginTop: 7,
+    paddingTop: 7,
+    borderTop: '1px dashed #eee',
+    display: 'flex',
+    flexDirection: 'column' as const,
+    gap: 3,
+  },
+  eatRow: {
+    fontSize: 12,
+    lineHeight: 1.4,
+    color: '#666',
+  },
+  eatMeal: {
+    fontFamily: 'var(--font-mono)',
+    fontSize: 10,
+    fontWeight: 700,
+    textTransform: 'uppercase' as const,
+    letterSpacing: '0.04em',
+    marginRight: 6,
+  },
+  eatName: {
+    color: '#0a0a0a',
+    fontWeight: 500,
+  },
+  eatDish: {
+    color: '#aaa',
+    marginLeft: 4,
   },
 };
