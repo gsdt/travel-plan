@@ -20,9 +20,48 @@ const MAP_STYLES: google.maps.MapTypeStyle[] = [
 
 const centerOffset = (w: number, h: number) => ({ x: -w / 2, y: -h / 2 });
 
+function ZoomButton({ label, onClick, border }: { label: string; onClick: () => void; border?: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label === '+' ? 'Phóng to' : 'Thu nhỏ'}
+      onMouseEnter={e => (e.currentTarget.style.background = 'rgba(10,10,10,0.06)')}
+      onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
+      style={{
+        width: 30,
+        height: 30,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        border: 'none',
+        borderBottom: border ? '1px solid rgba(0,0,0,0.08)' : 'none',
+        background: 'transparent',
+        color: '#0a0a0a',
+        fontSize: 16,
+        fontWeight: 400,
+        lineHeight: 1,
+        cursor: 'pointer',
+        padding: 0,
+        transition: 'background 0.15s ease',
+        fontFamily: 'monospace',
+      }}
+    >
+      {label}
+    </button>
+  );
+}
+
 export default function DayMap({ pins }: Props) {
   const { isLoaded } = useJsApiLoader({ googleMapsApiKey: API_KEY });
   const mapRef = useRef<google.maps.Map | null>(null);
+
+  const zoomBy = useCallback((delta: number) => {
+    const map = mapRef.current;
+    if (!map) return;
+    const current = map.getZoom() ?? 14;
+    map.setZoom(current + delta);
+  }, []);
 
   const fit = useCallback((map: google.maps.Map) => {
     if (pins.length === 1) {
@@ -64,7 +103,7 @@ export default function DayMap({ pins }: Props) {
         mapContainerStyle={{ height: '100%', width: '100%' }}
         options={{
           styles: MAP_STYLES,
-          zoomControl: true,
+          zoomControl: false,
           mapTypeControl: false,
           streetViewControl: false,
           fullscreenControl: false,
@@ -72,6 +111,22 @@ export default function DayMap({ pins }: Props) {
         }}
         onLoad={onLoad}
       >
+        <div style={{
+          position: 'absolute',
+          right: 10,
+          bottom: 10,
+          display: 'flex',
+          flexDirection: 'column',
+          borderRadius: 8,
+          overflow: 'hidden',
+          background: 'rgba(255,255,255,0.92)',
+          backdropFilter: 'blur(6px)',
+          boxShadow: '0 1px 4px rgba(0,0,0,0.18)',
+          border: '1px solid rgba(0,0,0,0.08)',
+        }}>
+          <ZoomButton label="+" onClick={() => zoomBy(1)} border />
+          <ZoomButton label="−" onClick={() => zoomBy(-1)} />
+        </div>
         {pins.map(pin => (
           <OverlayViewF
             key={pin.index}
