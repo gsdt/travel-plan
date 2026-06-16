@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { format, parseISO, isBefore, isSameDay } from 'date-fns';
 import { vi } from 'date-fns/locale';
 import DayMap from '@/components/DayMap';
+import HourlyWeather from '@/components/HourlyWeather';
 import ImageCarousel from '@/components/ImageCarousel';
 import { loadTrips } from '@/lib/storage';
 import { getTripDates, getTripDayCount, getCurrentDay, formatTime } from '@/lib/utils';
+import { fetchTripWeather, type DayWeather } from '@/lib/weather';
 import type { Trip, Ticket, EatSpot, MealType } from '@/types/travel';
 import type { MapPin } from '@/components/DayMap';
 
@@ -160,11 +162,22 @@ const kindPrefix: Record<EventKind, string> = {
 
 export default function Page() {
   const [trips, setTrips] = useState<Trip[]>([]);
+  const [weather, setWeather] = useState<Record<string, DayWeather>>({});
   const todayRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setTrips(loadTrips());
   }, []);
+
+  // Lấy dự báo thời tiết cho từng ngày của chuyến đi
+  useEffect(() => {
+    if (trips.length === 0) return;
+    let alive = true;
+    fetchTripWeather(trips[0])
+      .then(w => { if (alive) setWeather(w); })
+      .catch(() => { /* bỏ qua: chỉ ẩn badge thời tiết */ });
+    return () => { alive = false; };
+  }, [trips]);
 
   // Auto-scroll to today's section once the trip is loaded
   useEffect(() => {
@@ -226,6 +239,7 @@ export default function Page() {
             const events = buildTimeline(trip, dateStr);
             const untimed = getUntimed(trip, dateStr);
             const pins = getDayPins(trip, dateStr);
+            const wx = weather[dateStr];
 
             if (events.length === 0 && untimed.length === 0) return null;
 
@@ -259,10 +273,26 @@ export default function Page() {
                   }}>
                     {format(parseISO(dateStr), 'EEEE, d MMMM', { locale: vi })}
                   </span>
-                  {isToday && (
-                    <span style={S.todayBadge}>Hôm nay</span>
-                  )}
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    {wx && (
+                      <span style={S.weather} title={`${wx.label} · mưa ${wx.precipProb}%`}>
+                        <span style={{ fontSize: 14 }}>{wx.icon}</span>
+                        <span style={S.weatherTemp}>{wx.tMax}°<span style={{ color: '#bbb' }}>/{wx.tMin}°</span></span>
+                        {wx.rainy && wx.precipProb > 0 && (
+                          <span style={S.weatherRain}>💧{wx.precipProb}%</span>
+                        )}
+                      </span>
+                    )}
+                    {isToday && (
+                      <span style={S.todayBadge}>Hôm nay</span>
+                    )}
+                  </span>
                 </div>
+
+                {/* Dải thời tiết theo giờ */}
+                {wx && wx.hours.length > 0 && (
+                  <HourlyWeather hours={wx.hours} />
+                )}
 
                 {/* Mini map */}
                 <DayMap pins={pins} />
@@ -418,6 +448,23 @@ const S: Record<string, React.CSSProperties> = {
     color: '#888',
     margin: 0,
     letterSpacing: '0.01em',
+  },
+  weather: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 5,
+    fontFamily: 'var(--font-mono)',
+    fontSize: 11,
+    letterSpacing: '0.01em',
+  },
+  weatherTemp: {
+    fontWeight: 600,
+    color: '#444',
+  },
+  weatherRain: {
+    fontSize: 10,
+    color: '#0369a1',
+    fontWeight: 600,
   },
   todayBadge: {
     fontSize: 9,

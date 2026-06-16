@@ -173,6 +173,23 @@ export function getDayEvents(trip: Trip, date: string): DayEvent[] {
   return events.sort((a, b) => a.time.localeCompare(b.time));
 }
 
+export function getDestinationForDate(trip: Trip, dateStr: string): Destination | undefined {
+  if (trip.destinations.length === 0) return undefined;
+  const target = parseISO(dateStr);
+  const inRange = trip.destinations.find(d => {
+    const arrival = parseISO(d.arrivalDate);
+    const departure = parseISO(d.departureDate);
+    return (isSameDay(target, arrival) || isAfter(target, arrival)) &&
+           (isSameDay(target, departure) || isBefore(target, departure));
+  });
+  if (inRange) return inRange;
+  // Ngoài mọi khoảng (vd ngày bay đến): chọn địa điểm có ngày đến gần nhất
+  return [...trip.destinations].sort((a, b) =>
+    Math.abs(differenceInDays(parseISO(a.arrivalDate), target)) -
+    Math.abs(differenceInDays(parseISO(b.arrivalDate), target))
+  )[0];
+}
+
 export function getTripDates(trip: Trip): string[] {
   const dates: string[] = [];
   const start = parseISO(trip.startDate);
