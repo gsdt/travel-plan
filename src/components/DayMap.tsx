@@ -1,7 +1,7 @@
+import { useCallback, useRef } from 'react';
+import { GoogleMap, useJsApiLoader, OverlayViewF } from '@react-google-maps/api';
 
-import 'leaflet/dist/leaflet.css';
-import { useEffect } from 'react';
-import { MapContainer, TileLayer, CircleMarker, Tooltip, useMap } from 'react-leaflet';
+const API_KEY = import.meta.env.VITE_GOOGLE_MAPS_KEY ?? '';
 
 export interface MapPin {
   coords: [number, number];
@@ -9,69 +9,77 @@ export interface MapPin {
   index: number;
 }
 
-function AutoFit({ pins }: { pins: MapPin[] }) {
-  const map = useMap();
-
-  useEffect(() => {
-    if (pins.length === 0) return;
-    if (pins.length === 1) {
-      map.setView(pins[0].coords, 14);
-      return;
-    }
-    import('leaflet').then(L => {
-      const bounds = L.latLngBounds(pins.map(p => p.coords));
-      map.fitBounds(bounds, { padding: [28, 28] });
-    });
-  }, [map, pins]);
-
-  return null;
-}
-
 interface Props {
   pins: MapPin[];
 }
 
+const MAP_STYLES: google.maps.MapTypeStyle[] = [
+  { featureType: 'poi',     stylers: [{ visibility: 'off' }] },
+  { featureType: 'transit', stylers: [{ visibility: 'off' }] },
+];
+
+const centerOffset = (w: number, h: number) => ({ x: -w / 2, y: -h / 2 });
+
 export default function DayMap({ pins }: Props) {
+  const { isLoaded } = useJsApiLoader({ googleMapsApiKey: API_KEY });
+  const mapRef = useRef<google.maps.Map | null>(null);
+
+  const fit = useCallback((map: google.maps.Map) => {
+    if (pins.length === 1) {
+      map.setCenter({ lat: pins[0].coords[0], lng: pins[0].coords[1] });
+      map.setZoom(14);
+      return;
+    }
+    const bounds = new google.maps.LatLngBounds();
+    pins.forEach(p => bounds.extend({ lat: p.coords[0], lng: p.coords[1] }));
+    map.fitBounds(bounds, 28);
+  }, [pins]);
+
+  const onLoad = useCallback((map: google.maps.Map) => {
+    mapRef.current = map;
+    fit(map);
+  }, [fit]);
+
   if (pins.length === 0) return null;
 
+  const container = {
+    height: 200,
+    margin: '20px 0 24px',
+    overflow: 'hidden' as const,
+    border: '1px solid #e8e8e8',
+    background: '#f8f8f8',
+  };
+
+  if (!isLoaded) {
+    return (
+      <div style={{ ...container, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <span style={{ fontSize: 11, color: '#999', fontFamily: 'monospace' }}>Đang tải bản đồ…</span>
+      </div>
+    );
+  }
+
   return (
-    <div style={{
-      height: 200,
-      margin: '20px 0 24px',
-      overflow: 'hidden',
-      border: '1px solid #e8e8e8',
-      background: '#f8f8f8',
-    }}>
-      <MapContainer
-        center={pins[0].coords}
-        zoom={13}
-        style={{ height: '100%', width: '100%' }}
-        zoomControl
-        attributionControl={false}
-        scrollWheelZoom
-        dragging
-        doubleClickZoom
-        touchZoom
-        keyboard
+    <div style={container}>
+      <GoogleMap
+        mapContainerStyle={{ height: '100%', width: '100%' }}
+        options={{
+          styles: MAP_STYLES,
+          zoomControl: true,
+          mapTypeControl: false,
+          streetViewControl: false,
+          fullscreenControl: false,
+          gestureHandling: 'greedy',
+        }}
+        onLoad={onLoad}
       >
-        <TileLayer url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png" />
-        {pins.map((pin) => (
-          <CircleMarker
+        {pins.map(pin => (
+          <OverlayViewF
             key={pin.index}
-            center={pin.coords}
-            radius={7}
-            pathOptions={{
-              color: '#fff',
-              fillColor: '#0a0a0a',
-              fillOpacity: 1,
-              weight: 2,
-            }}
+            position={{ lat: pin.coords[0], lng: pin.coords[1] }}
+            mapPaneName="overlayMouseTarget"
+            getPixelPositionOffset={centerOffset}
           >
-            <Tooltip
-              permanent
-              direction="top"
-              offset={[0, -10]}
-            >
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', transform: 'translateY(-8px)' }}>
               <span style={{
                 fontSize: 10,
                 fontWeight: 700,
@@ -79,14 +87,25 @@ export default function DayMap({ pins }: Props) {
                 fontFamily: 'monospace',
                 letterSpacing: '0.03em',
                 whiteSpace: 'nowrap',
+                background: 'rgba(255,255,255,0.9)',
+                padding: '1px 4px',
+                borderRadius: 3,
+                marginBottom: 3,
               }}>
                 {pin.index}. {pin.label}
               </span>
-            </Tooltip>
-          </CircleMarker>
+              <span style={{
+                width: 14,
+                height: 14,
+                borderRadius: '50%',
+                background: '#0a0a0a',
+                border: '2px solid #fff',
+                boxShadow: '0 1px 3px rgba(0,0,0,0.4)',
+              }} />
+            </div>
+          </OverlayViewF>
         ))}
-        <AutoFit pins={pins} />
-      </MapContainer>
+      </GoogleMap>
     </div>
   );
 }
