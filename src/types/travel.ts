@@ -24,6 +24,7 @@ export interface Activity {
   time?: string;
   done: boolean;
   category: ActivityCategory;
+  openingHours?: string;  // giờ mở/đóng cửa, vd "8:00–18:00"
   coordinates?: [number, number];
   images?: string[];
   ticket?: Ticket;

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { format, parseISO, isBefore, isSameDay } from 'date-fns';
 import { vi } from 'date-fns/locale';
 import DayMap from '@/components/DayMap';
@@ -17,6 +18,7 @@ interface TimelineEvent {
   kind: EventKind;
   primary: string;
   secondary?: string;
+  openingHours?: string;
   images?: string[];
   ticket?: Ticket;
   eats?: EatSpot[];
@@ -87,6 +89,7 @@ function buildTimeline(trip: Trip, dateStr: string): TimelineEvent[] {
           kind: 'activity',
           primary: activity.name,
           secondary: activity.description?.replace(/^Ngày \d+ · /, ''),
+          openingHours: activity.openingHours,
           images: activity.images,
           ticket: activity.ticket,
           eats: activity.eats,
@@ -229,6 +232,9 @@ export default function Page() {
               </span>
             ))}
           </p>
+          <Link to="/safety/thailand" style={S.safetyLink}>
+            🛡️ Cẩm nang an toàn Thái Lan →
+          </Link>
         </header>
 
         {/* Timeline */}
@@ -334,6 +340,12 @@ export default function Page() {
                                 letterSpacing: isFlightDep ? '0.03em' : 'normal',
                               }}>
                                 {evt.secondary}
+                              </div>
+                            )}
+                            {evt.openingHours && (
+                              <div style={S.hours}>
+                                <span style={S.hoursIcon}>🕐</span>
+                                <span>{evt.openingHours}</span>
                               </div>
                             )}
                             {evt.ticket && (
@@ -449,6 +461,17 @@ const S: Record<string, React.CSSProperties> = {
     margin: 0,
     letterSpacing: '0.01em',
   },
+  safetyLink: {
+    display: 'inline-block',
+    marginTop: 16,
+    fontSize: 12,
+    fontWeight: 600,
+    color: '#b45309',
+    textDecoration: 'none',
+    letterSpacing: '0.02em',
+    borderBottom: '1px dotted #b45309',
+    paddingBottom: 1,
+  },
   weather: {
     display: 'flex',
     alignItems: 'center',
@@ -488,6 +511,22 @@ const S: Record<string, React.CSSProperties> = {
     paddingTop: 2,
     textAlign: 'right' as const,
     letterSpacing: '0.02em',
+  },
+  hours: {
+    display: 'flex',
+    alignItems: 'baseline',
+    gap: 6,
+    marginTop: 6,
+    fontSize: 11.5,
+    lineHeight: 1.45,
+    color: '#888',
+    fontFamily: 'var(--font-mono)',
+    letterSpacing: '0.01em',
+  },
+  hoursIcon: {
+    fontSize: 11,
+    opacity: 0.7,
+    flexShrink: 0,
   },
   ticket: {
     display: 'flex',

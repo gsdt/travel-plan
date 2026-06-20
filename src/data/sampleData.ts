@@ -283,11 +283,51 @@ const eatsByActivity: Record<string, EatSpot[]> = {
   ],
 };
 
-// Gắn eats vào từng activity tương ứng
+// Giờ mở/đóng cửa của từng địa điểm (giờ địa phương).
+// Khu phố/cầu đi bộ/chợ ngoài trời ghi rõ đặc thù thay vì giờ cố định.
+const openingHoursByActivity: Record<string, string> = {
+  // 🇸🇬 Singapore
+  a1: 'Vườn ngoài trời 5:00–2:00 · Flower Dome & Cloud Forest 9:00–21:00 · show 19:45 & 20:45',
+  a2: '10:00–19:00 (mở cửa hằng ngày)',
+  a3: 'Khu phố mở cả ngày · chợ sáng ~7:00–14:00 · bakery 7:30–20:00',
+  a4: 'Maxwell Food Centre ~8:00–22:00 · đền ~7:00–19:00',
+  a5: 'Universal Studios 10:00–19:00 · S.E.A. Aquarium 10:00–17:00 · Wings of Time 19:40 & 20:40',
+  a6: 'Cửa hàng ~11:00–22:00 · Sultan Mosque tham quan 10:00–12:00 & 14:00–16:00 (T6 hạn chế)',
+  a7: 'Mở cả ngày (cầu & tuyến đi bộ ngoài trời)',
+  a8: 'Trung tâm thương mại 10:00–22:00',
+  a9: 'Nhà hàng/bar chiều đến khuya · bumboat ~13:00–22:30',
+  a10: 'Khu phố mở cả ngày · 328 Katong Laksa 9:00–21:30',
+  // 🇹🇭 Bangkok
+  a11: 'Cửa hàng & street food ~10:00–22:00',
+  a12: 'Mall 10:00–22:00 · SEA LIFE Ocean World 10:00–20:00',
+  a13: 'Mall 10:00–22:00 · Erawan Shrine 6:00–22:00',
+  a14: 'Street food ~18:00–0:00 · Wat Traimit 8:00–17:00',
+  a15: '8:30–15:30 (bán vé đến 15:30)',
+  a16: '8:00–18:30',
+  a17: '8:00–18:00',
+  a18: '10:00–22:00',
+  a19: 'Cafe/gallery ~10:00–18:00 (nhiều nơi nghỉ Thứ 2)',
+  a20: '10:00–0:00 (vào cửa cuối ~23:00)',
+  a21: 'Thuyền express ~6:00–19:00 · chợ hoa Pak Klong 24/7',
+  a22: 'Lên thuyền ~19:00 · cruise 19:30–21:30',
+  a23: '8:00–18:00 (di tích Ayutthaya)',
+  a24: '8:00–18:00',
+  a25: '8:00–18:00',
+  a26: '10:00–22:00',
+  a31: '9:00–18:00 (tour cuối ~17:00)',
+  a27: '9:00–20:00 · Pratunam Market đến tối muộn',
+  a29: 'Chợ đêm Patpong ~18:00–1:00',
+  a30: '~17:00–2:00 (đông từ 21:00)',
+  a28: 'Sân bay mở 24h · Airport Rail Link ~5:30–0:00',
+};
+
+// Gắn eats và giờ mở cửa vào từng activity tương ứng
 sampleTrip.destinations.forEach(dest => {
   dest.activities.forEach(activity => {
     const eats = eatsByActivity[activity.id];
     if (eats) activity.eats = eats;
+    const hours = openingHoursByActivity[activity.id];
+    if (hours) activity.openingHours = hours;
   });
 });
 
